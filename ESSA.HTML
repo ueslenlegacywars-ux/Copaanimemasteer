@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Demandas Urgentes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+        .header h1 {
+            color: #333;
+            margin: 0;
+            font-size: 28px;
+        }
+        .header p {
+            color: #666;
+            margin: 5px 0 0;
+            font-size: 14px;
+        }
+        .alert-section {
+            background-color: #ffdddd;
+            border-left: 6px solid #f44336;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 4px;
+            display: block;
+        }
+        #sem-demanda-alert {
+            background-color: #e6f7ff;
+            border-color: #2196F3;
+            display: none;
+        }
+        #sem-demanda-alert h2 {
+            color: #2196F3;
+        }
+        .alert-section h2 {
+            color: #f44336;
+            margin-top: 0;
+        }
+        .alert-section p {
+            color: #555;
+            line-height: 1.6;
+        }
+        .details-section {
+            margin-top: 30px;
+        }
+        .details-section h2 {
+            color: #4a4a4a;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .details-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .details-item:last-child {
+            border-bottom: none;
+        }
+        .details-item strong {
+            color: #333;
+        }
+        .details-item span {
+            color: #666;
+        }
+        .footer {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 30px;
+            color: #aaa;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+        }
+        #editor-container {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            display: none;
+        }
+        #login-form {
+            text-align: center;
+        }
+        #login-form input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 150px;
+        }
+        #login-form button {
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        #login-form button:hover {
+            background-color: #0056b3;
+        }
+        #editor-form {
+            margin-top: 15px;
+            text-align: center;
+        }
+        #editor-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        #editor-form input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 150px;
+            text-align: center;
+        }
+        #editor-form button {
+            padding: 8px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        #editor-form button:hover {
+            background-color: #218838;
+        }
+        .edit-button {
+            display: block;
+            margin: 20px auto 0;
+            padding: 10px 20px;
+            background-color: #17a2b8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .edit-button:hover {
+            background-color: #138496;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Relatório de Demandas Urgentes</h1>
+        <p>Aviso de urgência para outros setores</p>
+    </div>
+
+    <div class="alert-section" id="alerta-demanda">
+        <h2>⚠️ Atenção! Possui ondas para separação.</h2>
+        <p>Este relatório serve para alertar os setores responsáveis sobre a necessidade de atenção imediata a novas demandas que foram mapeadas. A coordenação rápida é essencial para evitar atrasos e garantir a fluidez dos processos.</p>
+    </div>
+
+    <div class="alert-section" id="sem-demanda-alert">
+        <h2>✅ Sem demanda no momento.</h2>
+        <p>Não há ondas de separação pendentes. Todos os processos estão em dia. Por favor, mantenha o monitoramento para futuras atualizações.</p>
+    </div>
+
+    <div class="details-section">
+        <h2>Detalhes das Demandas</h2>
+        <div class="details-item">
+            <strong>Quantidade de Ondas para Separar:</strong>
+            <span id="quantidadeOndas">0</span>
+        </div>
+        <div class="details-item">
+            <strong>Data de Geração:</strong>
+            <span id="dataGeracao"></span>
+        </div>
+        <div class="details-item">
+            <strong>Hora de Geração:</strong>
+            <span id="horaGeracao"></span>
+        </div>
+    </div>
+
+    <button class="edit-button" onclick="showEditor()">Editar Quantidade</button>
+
+    <div id="editor-container">
+        <h3>Modo Editor</h3>
+        <form id="login-form">
+            <label for="senha">Digite a senha:</label>
+            <input type="password" id="senha" name="senha" required>
+            <button type="submit">Acessar</button>
+        </form>
+
+        <form id="editor-form" style="display:none;">
+            <label for="input-ondas">Quantidade de Ondas:</label>
+            <input type="number" id="input-ondas" name="ondas" min="0" value="0">
+            <button type="submit">Atualizar</button>
+        </form>
+    </div>
+
+    <div class="footer">
+        <p>Este documento foi gerado automaticamente. Ações urgentes são solicitadas.</p>
+    </div>
+</div>
+
+<script>
+    const PASSWORD = '9015'; // Senha de acesso
+    const quantidadeOndasSpan = document.getElementById('quantidadeOndas');
+    const alertaDemandaDiv = document.getElementById('alerta-demanda');
+    const semDemandaDiv = document.getElementById('sem-demanda-alert');
+    const editorContainer = document.getElementById('editor-container');
+    const loginForm = document.getElementById('login-form');
+    const editorForm = document.getElementById('editor-form');
+    const inputOndas = document.getElementById('input-ondas');
+
+    // Função para carregar a quantidade de ondas do armazenamento local
+    function carregarQuantidade() {
+        const quantidadeSalva = localStorage.getItem('quantidadeOndas');
+        if (quantidadeSalva !== null) {
+            quantidadeOndasSpan.textContent = quantidadeSalva;
+            inputOndas.value = quantidadeSalva;
+        } else {
+            quantidadeOndasSpan.textContent = 0;
+            inputOndas.value = 0;
+        }
+        atualizarExibicao();
+    }
+
+    // Função para atualizar a data e hora
+    function formatarDataHora() {
+        const agora = new Date();
+        const data = agora.toLocaleDateString('pt-BR');
+        const hora = agora.toLocaleTimeString('pt-BR');
+        document.getElementById('dataGeracao').textContent = data;
+        document.getElementById('horaGeracao').textContent = hora;
+    }
+
+    // Função para mostrar ou ocultar as mensagens de alerta
+    function atualizarExibicao() {
+        const quantidade = parseInt(quantidadeOndasSpan.textContent);
+        if (quantidade > 0) {
+            alertaDemandaDiv.style.display = 'block';
+            semDemandaDiv.style.display = 'none';
+        } else {
+            alertaDemandaDiv.style.display = 'none';
+            semDemandaDiv.style.display = 'block';
+        }
+    }
+
+    // Função para exibir o contêiner do editor
+    function showEditor() {
+        editorContainer.style.display = 'block';
+    }
+
+    // Evento para o formulário de login
+    loginForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        const senhaDigitada = document.getElementById('senha').value;
+        if (senhaDigitada === PASSWORD) {
+            loginForm.style.display = 'none';
+            editorForm.style.display = 'block';
+            alert('Senha correta. Modo editor ativado.');
+        } else {
+            alert('Senha incorreta. Tente novamente.');
+        }
+    });
+
+    // Evento para o formulário de atualização
+    editorForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        const novaQuantidade = parseInt(inputOndas.value);
+        if (!isNaN(novaQuantidade) && novaQuantidade >= 0) {
+            localStorage.setItem('quantidadeOndas', novaQuantidade);
+            quantidadeOndasSpan.textContent = novaQuantidade;
+            atualizarExibicao();
+            alert('Quantidade de ondas atualizada com sucesso!');
+        } else {
+            alert('Por favor, digite um número válido.');
+        }
+        editorContainer.style.display = 'none';
+        loginForm.style.display = 'block';
+        document.getElementById('senha').value = '';
+    });
+
+    // Inicializa a página ao carregar
+    window.onload = function() {
+        formatarDataHora();
+        carregarQuantidade();
+    };
+</script>
+
+</body>
+</html>
